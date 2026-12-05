@@ -1,7 +1,7 @@
 # learning-C
 ![](https://i.pinimg.com/originals/49/30/e1/4930e109fe28de01a92842764b5fae26.gif)
 
-Garrreat and powerful
+Grrreat and powerful
 ### Лабы:
    - [1 лабораторная работа](/1lab/)
    - [2 лабораторная работа](/2lab/)
