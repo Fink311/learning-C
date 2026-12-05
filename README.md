@@ -1,8 +1,7 @@
 # learning-C
-![](https://i.pinimg.com/originals/bc/ab/7f/bcab7f9e2ff5704de27abe6c4cf3eb21.gif)
+![](https://tenor.com/ru/view/my-little-pony-pony-ponies-starlight-glimmer-trixie-loo-gif-12017309742751527000)
 
-Учиться, учиться и ещё раз учиться нам в голову вбили не успели родиться...
-# Чё тут вообще есть?
+Garrreat and powerful
 ### Лабы:
    - [1 лабораторная работа](/1lab/)
    - [2 лабораторная работа](/2lab/)
