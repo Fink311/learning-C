@@ -1,5 +1,5 @@
 # learning-C
-![](https://tenor.com/ru/view/trixie-lulamoon-lulamoon-trixie-lulamoon-trixie-no-gif-6807513074838287306)
+![](https://i.pinimg.com/originals/49/30/e1/4930e109fe28de01a92842764b5fae26.gif)
 
 Garrreat and powerful
 ### Лабы:
