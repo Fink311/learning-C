@@ -1,5 +1,5 @@
 # learning-C
-![](https://tenor.com/ru/view/my-little-pony-pony-ponies-starlight-glimmer-trixie-loo-gif-12017309742751527000)
+![](https://tenor.com/ru/view/trixie-lulamoon-lulamoon-trixie-lulamoon-trixie-no-gif-6807513074838287306)
 
 Garrreat and powerful
 ### Лабы:
