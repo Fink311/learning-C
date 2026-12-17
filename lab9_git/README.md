@@ -490,7 +490,7 @@ echo "This is a relevant fact" > file.txt
 ```
 ![ss 5.1.1-3](Screenshots/5.1.1-3.png)
 
-comm
+Создана ветка `branch1`, в `file.txt` записана строка `"This is a relevant fact"`, изменение проиндексировано и закоммичено.
 
 ### 4-5. Записываю другую строку в `file.txt` в `main` и коммичу
 ```
@@ -498,7 +498,7 @@ echo "This is an indispensable truth!" > file.txt
 ```
 ![ss 5.1.4-5](Screenshots/5.1.4-5.png)
 
-comm
+После переключения на `main` в `file.txt` записана альтернативная строка `"This is an indispensable truth!"` и зафиксирована коммитом.
 
 ### 6-7. Смотрю граф всех веток и мержу `branch1` в `main`
 
@@ -506,19 +506,19 @@ comm
 
 ![ss 5.1.7](Screenshots/5.1.7.png)
 
-comm
+Показан граф веток до слияния; при `git merge branch1` возник конфликт слияния в `file.txt`, так как обе ветки изменили этот файл по-разному.
 
 ### 8. Проверяю `git status`
 
 ![ss 5.1.8](Screenshots/5.1.8.png)
 
-comm
+`git status` показывает состояние слияния и отмечает `file.txt` как файл с неразрешённым конфликтом (`both modified`).
 
 ### 9. Смотрю содержимое `file.txt` и исправляю конфликт
 
 ![ss 5.1.9](Screenshots/5.1.9.png)
 
-comm
+Маркеры конфликта удалены, в `file.txt` сохранён итоговый текст из обеих веток, после чего изменение добавлено в индекс и завершено коммитом слияния.
 
 ### 10-11. Смотрю граф и пушу ветку `main`
 
@@ -526,7 +526,7 @@ comm
 
 ![ss 5.1.11](Screenshots/5.1.11.png)
 
-comm
+В графе виден коммит слияния веток, а обновлённая ветка `main` отправлена в удалённый репозиторий на GitHub.
 
 ## Оценка "5": Merge конфликты для сортировки MergeSort на python
 
@@ -540,13 +540,13 @@ def merge_sort(m):
 ```
 ![ss 5.2.1](Screenshots/5.2.1.png)
 
-comm
+В ветке `main` создан файл `mergesort.py` с базовым кодом из `base.py`.
 
 ### 2. Индексирую файл и коммичу
 
 ![ss 5.2.2](Screenshots/5.2.2.png)
 
-comm
+Файл `mergesort.py` добавлен в индекс (`stage`) и зафиксирован коммитом в ветке `main`.
 
 ### 3-5. Заменяю содержимое `mergesort.py` кодом из `righty.py` в `Mergesort-Impl` и коммичу
 
@@ -594,7 +594,7 @@ def merge_sort4(m):
 ```
 ![ss 5.2.3-5](Screenshots/5.2.3-5.png)
 
-comm
+Создана ветка `Mergesort-Impl`, содержимое `mergesort.py` заменено на реализацию из `righty.py` и закоммичено.
 
 ### 6-7. Заменяю содержимое `mergesort.py` кодом из `lefty.py` в `main` и коммичу
 
@@ -642,7 +642,7 @@ def merge_sort4(m):
 ```
 ![ss 5.2.6-7](Screenshots/5.2.6-7.png)
 
-comm
+После возврата на ветку `main` файл `mergesort.py` обновлён кодом из `lefty.py` и закоммичен.
 
 ### 8-10. Смотрю граф и список веток, затем мержу `Mergesort-Impl` в `main`
 
@@ -650,7 +650,7 @@ comm
 
 ![ss 5.2.9-10](Screenshots/5.2.9-10.png)
 
-comm
+Проверены граф коммитов и ветки; при слиянии `Mergesort-Impl` в `main` возник конфликт слияния в `mergesort.py`.
 
 ### 11. Исправляю все merge конфликты и затем пушу изменения в `main`
 
@@ -698,10 +698,12 @@ def merge_sort4(m):
 ```
 ![ss 5.2.11](Screenshots/5.2.11.png)
 
-comm
+Конфликты в `mergesort.py` разрешены, маркеры слияния удалены, коммит слияния выполнен и ветка `main` отправлена на GitHub.
 
 ### 12. Пуш готового отчета со скриншотами...
 
 ![ss 5.2.12](Screenshots/5.2.12.png)
 
-comm
+Скриншоты и итоговый отчёт `README.md` добавлены, закоммичены и отправлены в удалённый репозиторий.
+
+![](https://media1.tenor.com/m/j-tn9FNz2DQAAAAC/higuruma-hiromi-higuruma.gif)
