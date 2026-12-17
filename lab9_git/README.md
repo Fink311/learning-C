@@ -289,7 +289,7 @@ int main(void) {
     return 0;
 }
 ```
-comm
+В ветке `mybranch` обновила `sort.c`, добавив функцию `main()` с массивом `int a[] = {4, 2, 0};`
 
 ### 3. Вывод `git diff`
 ```
@@ -297,7 +297,7 @@ git diff
 ```
 ![ss 4.1.3](Screenshots/4.1.3.png)
 
-comm
+`git diff` показывает добавление функции `main()` в рабочем каталоге, так как изменения ещё не проиндексированы.
 
 ### 4. Вывод `git diff --staged`. Пустой ли?
 ```
@@ -305,13 +305,13 @@ git diff --staged
 ```
 ![ss 4.1.4](Screenshots/4.1.4.png)
 
-comm
+Вывод `git diff --staged` пустой, потому что в индекс (`stage`) ещё ничего не добавлено.
 
 ### 5-7. Добавляю в staged файл sort.c. Вывод `git diff` и `git diff --staged`
 
 ![ss 4.1.5-7](Screenshots/4.1.5-7.png)
 
-comm
+После `git add sort.c` команда `git diff` стала пустой (рабочий каталог совпадает с индексом), а `git diff --staged` теперь показывает добавленную функцию `main()`.
 
 ### 8. Удаляю "0" из чисел в массиве в `sort.c`
 ```
@@ -333,21 +333,21 @@ int main(void) {
 
 ![ss 4.1.9-11](Screenshots/4.1.9-11.png)
 
-comm
+`git diff` показывает удаление числа `0` в рабочем каталоге, а `git diff --staged` — по-прежнему только ранее проиндексированное добавление `main()`. Это происходит потому, что `git diff` сравнивает рабочий каталог с индексом, а `git diff --staged` — индекс с последним коммитом (`HEAD`).
 
 ### 12. `git status`. Двойной `sort.c` в выводе (。_。)
 
 ![ss 4.1.12](Screenshots/4.1.12.png)
 
-comm
+Файл `sort.c` отображается дважды: в `Changes to be committed` (изменения из шага 5) и в `Changes not staged for commit` (удаление `0` из шага 8).
 
 ### 13-14. `git status` после `git restore --staged`
 ```
-git git restore --staged sort.c
+git restore --staged sort.c
 ```
 ![ss 4.1.13-14](Screenshots/4.1.13-14.png)
 
-comm
+После `git restore --staged sort.c` индексация снята — теперь все изменения по `sort.c` находятся только в `Changes not staged for commit`.
 
 ### 15-16. Индексирую изменение, коммичу и смотри логи
 ```
@@ -355,7 +355,7 @@ git log --oneline --graph
 ```
 ![ss 4.1.15-16](Screenshots/4.1.15-16.png)
 
-comm
+Итоговый вариант `sort.c` добавлен в индекс и закоммичен; в `git log --oneline --graph` появился новый коммит.
 
 ### 17. Добавляю в `sort.c` в `main()` `printf(“hello git\n”);`.
 ```
@@ -381,11 +381,11 @@ cat sort.c
 ```
 ![ss 4.1.18](Screenshots/4.1.18.png)
 
-comm
+В выводе `cat sort.c` видна добавленная строка `printf("hello git\n");` внутри `main()`.
 
 ![ss 4.1.19](Screenshots/4.1.19.png)
 
-comm
+`git status` отмечает `sort.c` как изменённый (`modified`) в `Changes not staged for commit`.
 
 ### 20-22. `git restore sort.c`, содержимое `sort.c` и `git status`
 ```
@@ -393,13 +393,13 @@ git restore sort.c
 ```
 ![ss 4.1.20-22](Screenshots/4.1.20-22.png)
 
-comm
+Команда `git restore sort.c` откатила неиндексированную правку: строка с `printf("hello git\n");` пропала, а `git status` снова показывает чистое рабочее дерево.
 
 ### 23. Пуш ветки на удаленный репо!
 
 ![ss 4.1.23](Screenshots/4.1.23.png)
 
-comm
+Новые коммиты ветки `mybranch` отправлены в удалённый репозиторий на GitHub.
 
 ---
 
@@ -409,13 +409,13 @@ comm
 
 ![ss 4.2.1](Screenshots/4.2.1.png)
 
-comm
+Создан пустой файл `greeting.txt`, добавлен в индекс и зафиксирован коммитом `"Add file greeting.txt"`.
 
 ### 2. Добавляю в `greeting.txt` слово "hello". Индексирую и коммичу с текстом "Add content to greeting.txt"
 
 ![ss 4.2.2](Screenshots/4.2.2.png)
 
-comm
+В `greeting.txt` записано `hello`, изменение проиндексировано и сохранено коммитом `"Add content to greeting.txt"`.
 
 ### 3-5. `git status` в ветке `feature/uppercase`
 ```
@@ -423,13 +423,13 @@ git switch -c feature/uppercase
 ```
 ![ss 4.2.3-5](Screenshots/4.2.3-5.png)
 
-comm
+Создана и активирована ветка `feature/uppercase`; `git status` подтверждает, что текущая ветка — `feature/uppercase`, и изменений пока нет.
 
 ### 6-7. Добавляю в `greeting.txt` слово "HELLO" и коммичу
 
 ![ss 4.2.6-7](Screenshots/4.2.6-7.png)
 
-comm
+Содержимое `greeting.txt` заменено на `HELLO`, файл добавлен в индекс и закоммичен в ветке `feature/uppercase`.
 
 ### 8-9. Смотрю ветки и общий граф (логи)
 ```
@@ -437,7 +437,7 @@ git log --oneline --graph --all
 ```
 ![ss 4.2.8-9](Screenshots/4.2.8-9.png)
 
-comm
+Проверен список веток и общий граф коммитов — видно, что `feature/uppercase` ушла вперёд относительно остальных веток.
 
 ### 10-12. Смотрю содержимое `greeting.txt` в `main` и сравниваю ветки
 ```
@@ -447,7 +447,7 @@ git diff main feature/uppercase -- greeting.txt
 
 ![ss 4.2.10-12](Screenshots/4.2.10-12.png)
 
-comm
+Выполнено переключение на `main`, проверено отсутствие `greeting.txt` в этой ветке и показана разница между `main` и `feature/uppercase` конкретно по файлу `greeting.txt`.
 
 ### 13-15. Мержу, проверяю содержимое `greetings.txt` и удаляю ветку `feature/uppercase`
 ```
@@ -457,26 +457,25 @@ git merge feature/uppercase
 ![ss 4.2.13.2](Screenshots/4.2.13.2.png)
 ![ss 4.2.14-15](Screenshots/4.2.14-15.png)
 
-comm
+Ветка `feature/uppercase` смержена в `main` (при слиянии был разрешён конфликт `modify/delete` с `README.md` в пользу версии из `main`). После проверки содержимого `greeting.txt` (`HELLO`) ветка `feature/uppercase` удалена командой `git branch -d feature/uppercase`.
 
 ### 16-17. Мержу ветку `mybranch` в `main` и проверяю логи
 ```
-git log --oneline --graph –all
+git log --oneline --graph --all
 ```
 ![ss 4.2.16-17](Screenshots/4.2.16-17.png)
 
 > Что-то из этого точно наужно (o_ _)ﾉ
 
-comm
+Выполнено слияние `mybranch` в `main`; в `git log --oneline --graph --all` видно, что обе ветки теперь объединены в общей истории.
 
 ### 18. Пуш изменений ветки на удаленный репо
 
 ![ss 4.2.18](Screenshots/4.2.18.png)
 
-comm
+Обновлённая ветка `main` со всеми слияниями отправлена в удалённый репозиторий на GitHub.
 
 ### 19. Пуш отчёта
 
 ![ss 4.2.19](Screenshots/4.2.19.png)
 
-comm
