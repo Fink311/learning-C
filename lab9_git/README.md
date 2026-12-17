@@ -403,7 +403,7 @@ git restore sort.c
 
 ---
 
-# Оценка "4": Ветки и ff-merge
+## Оценка "4": Ветки и ff-merge
 
 ### 1. Создаю файл `greeting.txt`. Индексирую его и коммичу с сообщением “Add file greeting.txt”
 
