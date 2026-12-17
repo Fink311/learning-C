@@ -454,6 +454,7 @@ git diff main feature/uppercase -- greeting.txt
 git merge feature/uppercase
 ```
 ![ss 4.2.13.1](Screenshots/4.2.13.1.png)
+
 ![ss 4.2.13.2](Screenshots/4.2.13.2.png)
 ![ss 4.2.14-15](Screenshots/4.2.14-15.png)
 
@@ -479,3 +480,228 @@ git log --oneline --graph --all
 
 ![ss 4.2.19](Screenshots/4.2.19.png)
 
+---
+
+## Оценка "5": Конфликт слияния на file.txt (branch1)
+
+### 1-3. Записываю строку в `file.txt` в `branch1` и коммичу
+```
+echo "This is a relevant fact" > file.txt
+```
+![ss 5.1.1-3](Screenshots/5.1.1-3.png)
+
+comm
+
+### 4-5. Записываю другую строку в `file.txt` в `main` и коммичу
+```
+echo "This is an indispensable truth!" > file.txt
+```
+![ss 5.1.4-5](Screenshots/5.1.4-5.png)
+
+comm
+
+### 6-7. Смотрю граф всех веток и мержу `branch1` в `main`
+
+![ss 5.1.6](Screenshots/5.1.6.png)
+
+![ss 5.1.7](Screenshots/5.1.7.png)
+
+comm
+
+### 8. Проверяю `git status`
+
+![ss 5.1.8](Screenshots/5.1.8.png)
+
+comm
+
+### 9. Смотрю содержимое `file.txt` и исправляю конфликт
+
+![ss 5.1.9](Screenshots/5.1.9.png)
+
+comm
+
+### 10-11. Смотрю граф и пушу ветку `main`
+
+![ss 5.1.10](Screenshots/5.1.10.png)
+
+![ss 5.1.11](Screenshots/5.1.11.png)
+
+comm
+
+## Оценка "5": Merge конфликты для сортировки MergeSort на python
+
+### 1. Создаю файл `mergesort.py` с содержимым из `base.py` в `main`
+
+Содержимое `mergesort.py`
+```
+def merge_sort(m):
+    """Sort list m, using merge sort"""
+    return m.sort()
+```
+![ss 5.2.1](Screenshots/5.2.1.png)
+
+comm
+
+### 2. Индексирую файл и коммичу
+
+![ss 5.2.2](Screenshots/5.2.2.png)
+
+comm
+
+### 3-5. Заменяю содержимое `mergesort.py` кодом из `righty.py` в `Mergesort-Impl` и коммичу
+
+Содержимое `mergesort.py`
+```
+from heapq import merge
+
+
+def merge_sort2(m):
+    """Sort list, using two part merge sort"""
+    if len(m) <= 1:
+        return m
+    # Determine the pivot point
+    middle = len(m) // 2
+    # Split the list at the pivot
+    right = m[middle:]
+    left = m[:middle]
+    # Sort recursively
+    right = merge_sort2(right)
+    left = merge_sort2(left)
+    # Merge and return
+    return list(merge(right, left))
+
+
+def merge_sort4(m):
+    """Sort list, using four part merge sort"""
+    if len(m) <= 4:
+        return sorted(m)
+    # Determine the pivot point
+    middle = len(m) // 2
+    leftMiddle = middle // 2
+    rightMiddle = middle + leftMiddle
+    # Split the list at the pivots
+    first = m[:leftMiddle]
+    second = m[leftMiddle:middle]
+    third = m[middle:rightMiddle]
+    fourth = m[rightMiddle:]
+    # Sort recursively
+    first = merge_sort4(first)
+    second = merge_sort4(second)
+    third = merge_sort4(third)
+    fourth = merge_sort4(fourth)
+    # Merge and return
+    return list(merge(first, second, third, fourth))
+```
+![ss 5.2.3-5](Screenshots/5.2.3-5.png)
+
+comm
+
+### 6-7. Заменяю содержимое `mergesort.py` кодом из `lefty.py` в `main` и коммичу
+
+Содержимое `mergesort.py`
+```
+from heapq import merge
+
+
+def merge_sort2(m):
+    """Sort list, using two part merge sort"""
+    if len(m) <= 1:
+        return m
+    # Determine the pivot point
+    middle = len(m) // 2
+    # Split the list at the pivot
+    left = m[:middle]
+    right = m[middle:]
+    # Sort recursively
+    right = merge_sort2(right)
+    left = merge_sort2(left)
+    # Merge and return
+    return list(merge(right, left))
+
+
+def merge_sort4(m):
+    """Sort list, using four part merge sort"""
+    if len(m) <= 4:
+        return sorted(m)
+    # Determine the pivot point
+    middle = len(m) // 2
+    leftMiddle = middle // 2
+    rightMiddle = middle + leftMiddle
+    # Split the list at the pivots
+    first = m[:leftMiddle]
+    second = m[leftMiddle:middle]
+    third = m[middle:rightMiddle]
+    last = m[rightMiddle:]
+    # Sort recursively
+    first = merge_sort4(first)
+    second = merge_sort4(second)
+    third = merge_sort4(third)
+    last = merge_sort4(last)
+    # Merge and return
+    return list(merge(first, second, third, last))
+```
+![ss 5.2.6-7](Screenshots/5.2.6-7.png)
+
+comm
+
+### 8-10. Смотрю граф и список веток, затем мержу `Mergesort-Impl` в `main`
+
+![ss 5.2.8](Screenshots/5.2.8.png)
+
+![ss 5.2.9-10](Screenshots/5.2.9-10.png)
+
+comm
+
+### 11. Исправляю все merge конфликты и затем пушу изменения в `main`
+
+Исправленное содержимое `mergesort.py`
+```
+from heapq import merge
+
+
+def merge_sort2(m):
+    """Sort list, using two part merge sort"""
+    if len(m) <= 1:
+        return m
+    # Determine the pivot point
+    middle = len(m) // 2
+    # Split the list at the pivot
+    left = m[:middle]
+    right = m[middle:]
+    # Sort recursively
+    right = merge_sort2(right)
+    left = merge_sort2(left)
+    # Merge and return
+    return list(merge(right, left))
+
+
+def merge_sort4(m):
+    """Sort list, using four part merge sort"""
+    if len(m) <= 4:
+        return sorted(m)
+    # Determine the pivot point
+    middle = len(m) // 2
+    leftMiddle = middle // 2
+    rightMiddle = middle + leftMiddle
+    # Split the list at the pivots
+    first = m[:leftMiddle]
+    second = m[leftMiddle:middle]
+    third = m[middle:rightMiddle]
+    last = m[rightMiddle:]
+    # Sort recursively
+    first = merge_sort4(first)
+    second = merge_sort4(second)
+    third = merge_sort4(third)
+    last = merge_sort4(last)
+    # Merge and return
+    return list(merge(first, second, third, last))
+```
+![ss 5.2.11](Screenshots/5.2.11.png)
+
+comm
+
+### 12. Пуш готового отчета со скриншотами...
+
+![ss 5.2.12](Screenshots/5.2.12.png)
+
+comm
